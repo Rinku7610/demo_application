@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  travel_date: 2025-08-18
+  ,: MyString
+  how_many_seats: 1
+  ,: MyString
+  user: one
+  ,: MyString
+  bus_schedule: one
+
+two:
+  travel_date: 2025-08-18
+  ,: MyString
+  how_many_seats: 1
+  ,: MyString
+  user: two
+  ,: MyString
+  bus_schedule: two

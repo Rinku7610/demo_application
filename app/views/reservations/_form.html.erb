@@ -1,0 +1,37 @@
+<div id="seatbooked">
+
+<p>🟩 Available | 🟥 Booked</p>
+
+<%= form_with model: [@bus, @bus_schedule, @reservation] do |form| %>
+  <div class="bus-container">
+    <% @seats.each_with_index do |seat, index| %>
+      <% if index % 4 == 0 %>
+        <div class="seat-row">
+      <% end %>
+
+      <div class="seat-wrapper">
+        <% if seat.reservation_id.present? %>
+          <div class="seat-box booked">
+            <%= seat.seat_number %>
+          </div>
+        <% else %>
+          <label class="seat-label">
+            <%= check_box_tag "seat_ids[]", seat.id, false, class: "seat-checkbox" %>
+            <div class="seat-box available"><%= seat.seat_number %></div>
+          </label>
+        <% end %>
+      </div>
+
+      <% if index % 4 == 1 %>
+        <div class="aisle"></div>
+      <% end %>
+
+      <% if index % 4 == 3 || index == @seats.size - 1 %>
+        </div> <!-- end seat-row -->
+      <% end %>
+    <% end %>
+  </div>
+
+  <%= form.submit "Book Seats", class: "btn-submit" %>
+<% end %>
+</div>

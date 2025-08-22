@@ -1,0 +1,15 @@
+<h1 class="text-center">Select the Date</h1>
+
+
+<div class="form">
+  <%= form_with(model: [@bus, @bus_schedule]) do |form| %>
+   <%= render "shared/errors",object: @bus_schedule %> 
+    <%= form.label :date, "Date" %>
+    <%= form.date_field :date %>
+    <br><br>
+    <div class="submit">
+      <%= form.submit "Create schedule" %>
+    </div>
+  <% end %>
+</div>
+

@@ -1,0 +1,14 @@
+<h1 class="text-center">Select Your Journey Date</h1>
+
+
+<div class="form">
+  <%= form_with url: available_seats_bus_path(@bus), method: :post, local: true do |form| %>
+    <%= form.label :journey_date, "Date" %>
+    <%= form.date_field :journey_date %>
+    <br><br>
+    <div class="submit">
+      <%= form.submit "Continue" %>
+    </div>
+  <% end %>
+</div>
+

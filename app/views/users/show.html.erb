@@ -1,0 +1,31 @@
+<div id="userinfo">
+<section class="user">
+  <h2> Profile </h2>
+<h1> <%= @user.name%> </h1>
+<h2> <%= mail_to (@user.email)%> </h2>
+</section>
+<br>
+<% if @reservations.present?%>
+<h4> There are <%=pluralize(@reservations.size,"reservation")%>  </h4>
+
+<% @reservations.each do |r|%> 
+<div class="reservation-row">
+  <div class="reservation-info">
+    <h5>Bus name: <%= link_to r.bus_schedule.bus.name ,bus_path(r.bus_schedule.bus) %></h5>
+    <p>Travel date: <%= r.bus_schedule.date %></p>
+    <p>Booked: <%= pluralize(r.how_many_seats, "seat") %></p>
+  </div>
+
+  <div class="cancel-button-container">
+    <%= link_to "Cancel the ticket", cancel_form_bus_bus_schedule_reservation_path(r.bus_schedule.bus, r.bus_schedule, r), class: "cancelbutton" %>
+  </div>
+</div>
+
+<%end%>
+    </div>
+    
+    <br>
+  <%end%>
+ 
+  
+  </div>

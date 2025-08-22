@@ -1,0 +1,38 @@
+<div class="form">
+<%= form_with(model: user) do |f|%>
+
+ <%= render "shared/errors",object: user %> 
+
+
+
+<%=f.label :name , autofocus: true%> 
+<%=f.text_field :name%>
+<br>
+
+<%=f.label :email%>
+<%=f.text_field :email %>
+<br>
+<%=f.label :password%>
+<%=f.password_field :password%>
+<br>
+
+<%=f.label :contact%>
+<%=f.number_field :contact%>
+<br>
+<br>
+   <p style="font-size: 1.8rem;" class="text-center"> Are you a bus owner?
+    <br>
+    <%= f.radio_button :admin, true %>
+    <%= f.label :admin, "Yes", value: true %>
+
+    <%= f.radio_button :admin, false %>
+    <%= f.label :admin, "No", value: false %>
+
+</p>
+
+<div class="submit">
+<%=f.submit%>
+</div>
+
+<%end%>
+</div>

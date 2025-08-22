@@ -1,0 +1,31 @@
+<div class="form">
+<%= form_with(model: bus) do |f|%>
+
+ <%= render "shared/errors",object: bus %> 
+
+<%=f.label :name , autofocus: true%> 
+<%=f.text_field :name%>
+<br>
+
+<%=f.label :registration_number%>
+<%=f.number_field :registration_num %>
+<br>
+<%=f.label :source%>
+<%=f.text_field :source%>
+<br>
+
+<%=f.label :destination%>
+<%=f.text_field :destination%>
+<br>
+
+<%=f.label :total_seats%>
+<%=f.number_field :total_seats%>
+
+<br><br>
+<div class="submit">
+<%=f.submit%>
+</div>
+
+<%end%>
+</div>
+

@@ -1,0 +1,26 @@
+  <div id="showpage">
+  
+  <div class="image">
+ <%= image_tag '1.jpeg'%>
+
+ </div>
+
+ <div class="bus-info">
+    <h5>Name: <%= @bus.name %></h5>
+    <h5>Registration number: <%= @bus.registration_num %></h5>
+    <h5>Route: <%= @bus.source %> - <%=@bus.destination%> </h5>
+    <h5> Available seats: <%= @bus.total_seats %></h5>
+  </div>
+
+  <div class="facilities">
+    <p><h5>Facilities - Charging Point , CCTV ,Personal TV , Live Tracking </p>
+  </div>
+
+  <div class="button-group ms-5">
+       <%= link_to "Book the seat", select_date_bus_path(@bus), class: "button" %>
+       <% if current_user && current_user.admin? &&  @bus.user.id == current_user.id%>
+      <%= link_to "Passengers info", passengers_date_bus_path(@bus), class: "button" %>
+       <%= link_to "Create Schedule", new_bus_bus_schedule_path(@bus), class: "button" %>
+      <%end%>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+<h1>My Registered Buses</h1>
+
+<% if @buses.any? %>
+  <ul>
+    <% @buses.each do |bus| %>
+      <li>
+      <h3>Registration number:  <strong><%= bus.registration_num%></strong> </h3><h5>Name: <%=  bus.name %>
+      Total seats:  <%= bus.total_seats%></h5>
+      <br>
+      <div class="showmore">
+        <%= link_to "Show more", bus_path(bus), class: "button" %>
+        </div>
+        <br>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>You haven't registered any buses yet.</p>
+<% end %>

@@ -1,0 +1,35 @@
+
+<div id="cancelseats">
+<h2> Cancel Your Booked Seats</h2>
+<%# <p>Select the seats you want to cancel (🟦 Booked)</p> %>
+
+<%= form_with url: cancel_seats_bus_bus_schedule_reservation_path(@bus, @bus_schedule, @reservation), method: :patch do %>
+  <div class="bus-layout">
+    <% @seats.each_with_index do |seat, index| %>
+      <% if index % 4 == 0 %>
+        <div class="seat-row">
+      <% end %>
+
+      <div class="seat-wrapper">
+        <label class="seat-label">
+          <%= check_box_tag "seat_ids[]", seat.id, false, class: "seat-checkbox" %>
+          <div class="seat-box"><%= seat.seat_number %></div>
+        </label>
+      </div>
+
+      <% if index % 4 == 1 %>
+        <div class="aisle"></div>
+      <% end %>
+
+      <% if index % 4 == 3 || index == @seats.size - 1 %>
+        </div> <!-- end of row -->
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="button-container">
+    <%= submit_tag "Cancel Selected Seats", class: "btn-cancel" %>
+  </div>
+<% end %>
+
+</div>

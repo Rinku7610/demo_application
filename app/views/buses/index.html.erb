@@ -1,0 +1,38 @@
+<div id="showallbuses">
+<%if current_user && current_user.admin?%>
+  <div class="addbus">
+   
+ <%= link_to "Add new Bus", new_bus_path, class: "button" %>
+  
+  
+ <%= link_to "View own Buses", my_buses_buses_path, class: "button" %>
+ 
+  </div>
+  <%end%>
+  <% if @buses.present? %>
+    <% @buses.each do |b| %>
+    <section class="bus">
+    <%= image_tag '1.jpeg'%>
+  <div class="bus-info">
+    <h5>Name: <%= b.name %></h5>
+    <h5>Registration number: <%= b.registration_num %></h5>
+    <h5>Route: <%= b.source %> - <%= b.destination %></h5>
+    <h5>Total seats: <%= b.total_seats %></h5>
+  </div>
+
+  <div class="infobutton">
+
+    <div class="button-group">
+     <p class="one"> <%= link_to "View Available seats", select_date_bus_path(b), class: "button" %></p>
+     <p class="two"> <%= link_to "More info", bus_path(b), class: "button" %> </p>
+    </div>
+  </div>
+</section>
+
+    <% end %>
+    <%else%>
+    <h1><%= "bus not found"%></h1>
+  <% end %>
+
+
+</div>

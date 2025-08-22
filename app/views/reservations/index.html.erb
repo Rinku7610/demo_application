@@ -1,0 +1,14 @@
+<h3> Reservation for <%= link_to @bus.name , @bus%></h3>
+<ul class="reservations">
+   
+<%@reservations.each do |r|%>
+<li>
+   <h5><%=link_to r.user.name , r.user%> <%=r.user.email%> 
+  <br>Booked: <%=pluralize(r.how_many_seats,"seat")%>
+   - at <%= r.created_at.in_time_zone('Asia/Kolkata').strftime("%d %b %Y, %I:%M %p IST") %>
+
+   </h5>
+    
+</li>
+<%end%>
+</ul>

@@ -1,0 +1,23 @@
+<h1 class="text-center"> Sign in </h1>
+
+<% if flash[:invalid] %>
+<h3 style="color:red; text-align:center; 
+ background-color:rgb(221, 233, 243);border:1px solid black"> 
+ Invalid email or password <h3>
+<% end %>
+
+<div class="form">
+<%= form_with url: session_path do |f|%>
+
+<%= f.label :email%>
+<%= f.email_field :email , autofocus: true%>
+<br>
+<%=f.label :password%>
+<%=f.password_field :password%>
+<br><br>
+
+<div class="submit">
+<%= f.submit "Sign In"%>
+</div>
+<%end%>
+</div>
